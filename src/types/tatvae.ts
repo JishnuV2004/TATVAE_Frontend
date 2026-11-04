@@ -21,6 +21,8 @@ export interface Product {
   isNew?: boolean;
   inStock: boolean;
   features: string[];
+  charm?: string;
+  closure?: string;
 }
 
 export interface CollectionData {
