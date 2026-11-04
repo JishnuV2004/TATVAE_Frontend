@@ -46,3 +46,4 @@ export interface ValueProposition {
   description: string;
   icon: LucideIcon;
 }
+

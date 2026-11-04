@@ -2,8 +2,10 @@
 
 import * as React from 'react';
 import Image from 'next/image';
+import { motion, AnimatePresence } from 'framer-motion';
 import { ChevronLeft, ChevronRight, ArrowRight } from 'lucide-react';
 import { HERO_SLIDES } from '../data/mock-data';
+import { appleEase } from '@/components/ui/motion';
 
 export function HeroSection() {
   const [currentSlideIndex, setCurrentSlideIndex] = React.useState(0);
@@ -18,54 +20,83 @@ export function HeroSection() {
   };
 
   return (
-    <section className="relative w-full h-[520px] sm:h-[600px] lg:h-[660px] bg-stone-900 overflow-hidden select-none">
-      {/* Background Image Carousel with Smooth Transitions */}
-      {HERO_SLIDES.map((s, idx) => (
-        <div
-          key={s.id}
-          className={`absolute inset-0 transition-opacity duration-1000 ease-in-out ${
-            idx === currentSlideIndex ? 'opacity-100 z-10' : 'opacity-0 z-0 pointer-events-none'
-          }`}
+    <section className="relative w-full h-[520px] sm:h-[600px] lg:h-[680px] bg-stone-950 overflow-hidden select-none">
+      {/* Background Image Carousel with Cinematic Apple-style Crossfade */}
+      <AnimatePresence mode="wait">
+        <motion.div
+          key={slide.id}
+          initial={{ opacity: 0, scale: 1.04 }}
+          animate={{ opacity: 1, scale: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 1.1, ease: appleEase }}
+          className="absolute inset-0"
         >
           <Image
-            src={s.image}
-            alt={s.title}
+            src={slide.image}
+            alt={slide.title}
             fill
-            priority={idx === 0}
+            priority
             className="object-cover object-[center_28%]"
             sizes="100vw"
           />
-          {/* Refined gradient overlays matching the luxury gold/terracotta aesthetic */}
+          {/* Refined gradient scrim matching the luxury gold/terracotta aesthetic */}
           <div className="absolute inset-0 bg-gradient-to-r from-stone-950/85 via-stone-950/45 to-transparent sm:via-stone-950/40" />
           <div className="absolute inset-0 bg-gradient-to-t from-stone-950/80 via-transparent to-stone-950/30" />
-        </div>
-      ))}
+        </motion.div>
+      </AnimatePresence>
 
       {/* Main Hero Content */}
       <div className="relative z-20 h-full max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14 flex flex-col justify-between py-12 sm:py-16">
         
-        {/* Left Side Copy */}
-        <div className="max-w-xl my-auto pt-6 sm:pt-10">
-          <p className="text-[11px] sm:text-xs font-semibold tracking-[0.25em] text-[#d8ad7b] uppercase mb-3">
-            {slide.tagline}
-          </p>
-
-          <h1 className="font-serif-luxury text-4xl sm:text-5xl lg:text-6xl text-white font-normal tracking-wide leading-[1.08] whitespace-pre-line mb-5">
-            {slide.title}
-          </h1>
-
-          <p className="text-stone-300 text-xs sm:text-sm lg:text-[15px] font-normal leading-relaxed max-w-md mb-8">
-            {slide.description}
-          </p>
-
-          <a
-            href={slide.buttonLink}
-            className="inline-flex items-center gap-3 bg-[#b2834b] hover:bg-[#9c713e] text-white text-xs sm:text-sm font-semibold tracking-wider px-6 py-3.5 transition-all shadow-md hover:shadow-lg group"
+        {/* Left Side Copy with Apple-style Staggered Text Reveal */}
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={slide.id}
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -16 }}
+            transition={{ duration: 0.8, ease: appleEase }}
+            className="max-w-xl my-auto pt-6 sm:pt-10"
           >
-            <span>{slide.buttonText}</span>
-            <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
-          </a>
-        </div>
+            <motion.p
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.1, duration: 0.6, ease: appleEase }}
+              className="text-[11px] sm:text-xs font-semibold tracking-[0.25em] text-[#d8ad7b] uppercase mb-3"
+            >
+              {slide.tagline}
+            </motion.p>
+
+            <motion.h1
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.2, duration: 0.8, ease: appleEase }}
+              className="font-serif-luxury text-4xl sm:text-5xl lg:text-6xl text-white font-normal tracking-wide leading-[1.08] whitespace-pre-line mb-5"
+            >
+              {slide.title}
+            </motion.h1>
+
+            <motion.p
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.3, duration: 0.8, ease: appleEase }}
+              className="text-stone-300 text-xs sm:text-sm lg:text-[15px] font-normal leading-relaxed max-w-md mb-8"
+            >
+              {slide.description}
+            </motion.p>
+
+            <motion.a
+              href={slide.buttonLink}
+              whileHover={{ scale: 1.025, backgroundColor: '#9c713e' }}
+              whileTap={{ scale: 0.97 }}
+              transition={{ duration: 0.25 }}
+              className="inline-flex items-center gap-3 bg-[#b2834b] text-white text-xs sm:text-sm font-semibold tracking-wider px-6 py-3.5 shadow-md hover:shadow-lg cursor-pointer group"
+            >
+              <span>{slide.buttonText}</span>
+              <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
+            </motion.a>
+          </motion.div>
+        </AnimatePresence>
 
         {/* Bottom Section: Slide Indicator (Left) & Brand Traits (Right) */}
         <div className="flex items-end justify-between pt-6 border-t border-white/15">
@@ -83,7 +114,13 @@ export function HeroSection() {
                   }`}
                 >
                   <span>{numStr}</span>
-                  {isActive && <span className="w-8 h-[1px] bg-white inline-block" />}
+                  {isActive && (
+                    <motion.span
+                      layoutId="activeSlideIndicator"
+                      className="w-8 h-[1.5px] bg-white inline-block"
+                      transition={{ duration: 0.4, ease: appleEase }}
+                    />
+                  )}
                 </button>
               );
             })}
@@ -91,32 +128,44 @@ export function HeroSection() {
 
           {/* Vertical Traits List (Bottom Right) */}
           <div className="hidden sm:flex flex-col items-end space-y-0.5 text-[10px] lg:text-[11px] font-medium tracking-[0.22em] text-stone-300 uppercase">
-            {slide.traits.map((trait) => (
-              <span key={trait} className="opacity-90 hover:opacity-100 transition-opacity">
+            {slide.traits.map((trait, tIdx) => (
+              <motion.span
+                key={trait}
+                initial={{ opacity: 0, x: 10 }}
+                animate={{ opacity: 0.9, x: 0 }}
+                transition={{ delay: 0.1 * tIdx, duration: 0.5, ease: appleEase }}
+                className="hover:opacity-100 transition-opacity"
+              >
                 {trait}
-              </span>
+              </motion.span>
             ))}
           </div>
         </div>
       </div>
 
       {/* Prev Navigation Arrow */}
-      <button
+      <motion.button
+        type="button"
         onClick={handlePrev}
-        className="absolute left-4 sm:left-6 top-1/2 -translate-y-1/2 z-30 w-10 h-10 rounded-full border border-white/30 bg-black/20 hover:bg-black/50 text-white flex items-center justify-center backdrop-blur-xs transition-all hover:scale-105 cursor-pointer"
+        whileHover={{ scale: 1.1, backgroundColor: 'rgba(0,0,0,0.6)' }}
+        whileTap={{ scale: 0.9 }}
+        className="absolute left-4 sm:left-6 top-1/2 -translate-y-1/2 z-30 w-10 h-10 rounded-full border border-white/30 bg-black/25 text-white flex items-center justify-center backdrop-blur-xs transition-colors cursor-pointer"
         aria-label="Previous slide"
       >
         <ChevronLeft className="h-5 w-5" />
-      </button>
+      </motion.button>
 
       {/* Next Navigation Arrow */}
-      <button
+      <motion.button
+        type="button"
         onClick={handleNext}
-        className="absolute right-4 sm:right-6 top-1/2 -translate-y-1/2 z-30 w-10 h-10 rounded-full border border-white/30 bg-black/20 hover:bg-black/50 text-white flex items-center justify-center backdrop-blur-xs transition-all hover:scale-105 cursor-pointer"
+        whileHover={{ scale: 1.1, backgroundColor: 'rgba(0,0,0,0.6)' }}
+        whileTap={{ scale: 0.9 }}
+        className="absolute right-4 sm:right-6 top-1/2 -translate-y-1/2 z-30 w-10 h-10 rounded-full border border-white/30 bg-black/25 text-white flex items-center justify-center backdrop-blur-xs transition-colors cursor-pointer"
         aria-label="Next slide"
       >
         <ChevronRight className="h-5 w-5" />
-      </button>
+      </motion.button>
     </section>
   );
 }

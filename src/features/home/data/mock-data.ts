@@ -216,3 +216,4 @@ export const VALUE_PROPOSITIONS: ValueProposition[] = [
     icon: Truck,
   },
 ];
+

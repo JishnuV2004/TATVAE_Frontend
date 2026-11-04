@@ -2,6 +2,7 @@
 
 import * as React from 'react';
 import Link from 'next/link';
+import { motion, AnimatePresence } from 'framer-motion';
 import {
   Search,
   User,
@@ -11,6 +12,7 @@ import {
   Menu,
   X,
 } from 'lucide-react';
+import { appleEase } from '@/components/ui/motion';
 
 export function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = React.useState(false);
@@ -25,14 +27,15 @@ export function Navbar() {
           
           {/* Mobile menu trigger */}
           <div className="flex items-center lg:hidden">
-            <button
+            <motion.button
               type="button"
+              whileTap={{ scale: 0.9 }}
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               className="p-2 text-stone-700 hover:text-stone-950 focus:outline-none"
               aria-label="Toggle navigation menu"
             >
               {mobileMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
-            </button>
+            </motion.button>
           </div>
 
           {/* Left Navigation Links (Desktop) */}
@@ -43,7 +46,7 @@ export function Navbar() {
                 <ChevronDown className="h-3.5 w-3.5 text-stone-400 group-hover:text-[#b2834b] transition-transform duration-200 group-hover:rotate-180" />
               </button>
               {/* Dropdown Menu */}
-              <div className="absolute left-0 top-full hidden group-hover:block w-48 bg-white border border-[#ece6dc] shadow-lg rounded-sm py-2">
+              <div className="absolute left-0 top-full hidden group-hover:block w-48 bg-white border border-[#ece6dc] shadow-lg rounded-none py-2 animate-in fade-in slide-in-from-top-1 duration-200">
                 <Link href="#collections" className="block px-4 py-2 text-xs text-stone-700 hover:bg-[#faf7f2] hover:text-[#b2834b]">
                   All Jewellery
                 </Link>
@@ -68,7 +71,7 @@ export function Navbar() {
                 <ChevronDown className="h-3.5 w-3.5 text-stone-400 group-hover:text-[#b2834b] transition-transform duration-200 group-hover:rotate-180" />
               </button>
               {/* Dropdown Menu */}
-              <div className="absolute left-0 top-full hidden group-hover:block w-48 bg-white border border-[#ece6dc] shadow-lg rounded-sm py-2">
+              <div className="absolute left-0 top-full hidden group-hover:block w-48 bg-white border border-[#ece6dc] shadow-lg rounded-none py-2 animate-in fade-in slide-in-from-top-1 duration-200">
                 <Link href="#collections" className="block px-4 py-2 text-xs text-stone-700 hover:bg-[#faf7f2] hover:text-[#b2834b]">
                   SAARA (Everyday)
                 </Link>
@@ -101,12 +104,16 @@ export function Navbar() {
             </Link>
           </nav>
 
-          {/* Center Brand Logo */}
+          {/* Center Brand Logo with subtle hover micro-motion */}
           <div className="flex-1 lg:flex-none flex justify-center">
             <Link href="/" className="flex flex-col items-center group">
-              <span className="font-serif-luxury text-2xl sm:text-3xl font-semibold tracking-[0.22em] text-stone-900 group-hover:text-[#b2834b] transition-colors">
+              <motion.span
+                whileHover={{ scale: 1.02 }}
+                transition={{ duration: 0.2 }}
+                className="font-serif-luxury text-2xl sm:text-3xl font-semibold tracking-[0.22em] text-stone-900 group-hover:text-[#b2834b] transition-colors"
+              >
                 TATVAE
-              </span>
+              </motion.span>
               <span className="text-[8px] sm:text-[9px] font-medium tracking-[0.25em] text-stone-500 uppercase -mt-0.5">
                 The Essence, For You.
               </span>
@@ -128,87 +135,104 @@ export function Navbar() {
             </div>
 
             {/* Account */}
-            <button
+            <motion.button
               type="button"
-              className="flex items-center gap-1.5 text-xs text-stone-700 hover:text-[#b2834b] transition-colors"
+              whileTap={{ scale: 0.95 }}
+              className="flex items-center gap-1.5 text-xs text-stone-700 hover:text-[#b2834b] transition-colors cursor-pointer"
             >
               <User className="h-4 w-4 stroke-[1.5]" />
               <span className="hidden xl:inline">Account</span>
-            </button>
+            </motion.button>
 
             {/* Wishlist */}
-            <button
+            <motion.button
               type="button"
-              className="flex items-center gap-1.5 text-xs text-stone-700 hover:text-[#b2834b] transition-colors relative"
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.9 }}
+              className="flex items-center gap-1.5 text-xs text-stone-700 hover:text-[#b2834b] transition-colors relative cursor-pointer"
             >
               <div className="relative">
                 <Heart className="h-4 w-4 stroke-[1.5]" />
                 {wishlistCount > 0 && (
-                  <span className="absolute -top-1.5 -right-1.5 bg-[#b2834b] text-white text-[9px] font-bold w-3.5 h-3.5 rounded-full flex items-center justify-center">
+                  <motion.span
+                    initial={{ scale: 0 }}
+                    animate={{ scale: 1 }}
+                    className="absolute -top-1.5 -right-1.5 bg-[#b2834b] text-white text-[9px] font-bold w-3.5 h-3.5 rounded-full flex items-center justify-center"
+                  >
                     {wishlistCount}
-                  </span>
+                  </motion.span>
                 )}
               </div>
               <span className="hidden xl:inline">Wishlist</span>
-            </button>
+            </motion.button>
 
             {/* Bag */}
-            <button
+            <motion.button
               type="button"
-              className="flex items-center gap-1.5 text-xs text-stone-700 hover:text-[#b2834b] transition-colors"
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.9 }}
+              className="flex items-center gap-1.5 text-xs text-stone-700 hover:text-[#b2834b] transition-colors cursor-pointer"
             >
               <ShoppingBag className="h-4 w-4 stroke-[1.5]" />
               <span>Bag ({bagCount})</span>
-            </button>
+            </motion.button>
           </div>
         </div>
       </div>
 
-      {/* Mobile Menu Drawer */}
-      {mobileMenuOpen && (
-        <div className="lg:hidden border-t border-[#ece6dc] bg-white px-4 pt-4 pb-6 space-y-4">
-          <div className="relative mb-3">
-            <input
-              type="text"
-              placeholder="Search jewellery..."
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full bg-[#f8f6f1] text-xs text-stone-800 placeholder-stone-400 pl-3.5 pr-8 py-2.5 rounded-full border border-stone-200 focus:outline-none"
-            />
-            <Search className="absolute right-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-stone-400" />
-          </div>
-          <div className="flex flex-col space-y-3 text-sm font-medium text-stone-800">
-            <Link
-              href="#collections"
-              onClick={() => setMobileMenuOpen(false)}
-              className="py-1 hover:text-[#b2834b]"
-            >
-              Shop Collections
-            </Link>
-            <Link
-              href="#new-arrivals"
-              onClick={() => setMobileMenuOpen(false)}
-              className="py-1 hover:text-[#b2834b]"
-            >
-              New Arrivals
-            </Link>
-            <Link
-              href="#brand-story"
-              onClick={() => setMobileMenuOpen(false)}
-              className="py-1 hover:text-[#b2834b]"
-            >
-              Our Essence
-            </Link>
-            <Link
-              href="#about"
-              onClick={() => setMobileMenuOpen(false)}
-              className="py-1 hover:text-[#b2834b]"
-            >
-              About TATVAE
-            </Link>
-          </div>
-        </div>
-      )}
+      {/* Mobile Menu Drawer with Apple-style Slide & Fade */}
+      <AnimatePresence>
+        {mobileMenuOpen && (
+          <motion.div
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: 'auto' }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: 0.35, ease: appleEase }}
+            className="lg:hidden border-t border-[#ece6dc] bg-white px-4 pt-4 pb-6 space-y-4 overflow-hidden"
+          >
+            <div className="relative mb-3">
+              <input
+                type="text"
+                placeholder="Search jewellery..."
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                className="w-full bg-[#f8f6f1] text-xs text-stone-800 placeholder-stone-400 pl-3.5 pr-8 py-2.5 rounded-full border border-stone-200 focus:outline-none"
+              />
+              <Search className="absolute right-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-stone-400" />
+            </div>
+            <div className="flex flex-col space-y-3 text-sm font-medium text-stone-800">
+              <Link
+                href="#collections"
+                onClick={() => setMobileMenuOpen(false)}
+                className="py-1 hover:text-[#b2834b]"
+              >
+                Shop Collections
+              </Link>
+              <Link
+                href="#new-arrivals"
+                onClick={() => setMobileMenuOpen(false)}
+                className="py-1 hover:text-[#b2834b]"
+              >
+                New Arrivals
+              </Link>
+              <Link
+                href="#brand-story"
+                onClick={() => setMobileMenuOpen(false)}
+                className="py-1 hover:text-[#b2834b]"
+              >
+                Our Essence
+              </Link>
+              <Link
+                href="#about"
+                onClick={() => setMobileMenuOpen(false)}
+                className="py-1 hover:text-[#b2834b]"
+              >
+                About TATVAE
+              </Link>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </header>
   );
 }

@@ -3,8 +3,10 @@
 import * as React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
+import { motion } from 'framer-motion';
 import { ChevronLeft, ChevronRight, Heart, ArrowRight } from 'lucide-react';
 import { NEW_ARRIVALS } from '../data/mock-data';
+import { FadeIn, appleEase } from '@/components/ui/motion';
 
 export function NewArrivalsSection() {
   const [wishlist, setWishlist] = React.useState<Record<string, boolean>>({
@@ -31,11 +33,11 @@ export function NewArrivalsSection() {
   };
 
   return (
-    <section id="new-arrivals" className="py-12 sm:py-16 bg-white scroll-mt-20">
+    <section id="new-arrivals" className="py-14 sm:py-20 bg-white scroll-mt-20">
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
-        <div className="flex items-end justify-between border-b border-stone-200 pb-4 mb-8">
+        <FadeIn className="flex items-end justify-between border-b border-stone-200 pb-4 mb-8">
           <div>
             <h2 className="font-serif-luxury text-2xl sm:text-3xl lg:text-4xl text-stone-900 tracking-wide">
               NEW ARRIVALS
@@ -52,23 +54,25 @@ export function NewArrivalsSection() {
             <span>View All</span>
             <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1" />
           </Link>
-        </div>
+        </FadeIn>
 
-        {/* Main Grid: Products Carousel on Left (8 cols) + Brand Essence Showcase on Right (4 cols) */}
+        {/* Main Grid: Products Carousel on Left + Brand Essence Showcase on Right */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
           
           {/* Left Column: Product Carousel */}
-          <div className="lg:col-span-8 flex flex-col justify-between">
+          <FadeIn direction="left" distance={20} className="lg:col-span-8 flex flex-col justify-between">
             <div className="relative">
-              {/* Prev Button */}
-              <button
+              {/* Prev Button with Spring Micro-motion */}
+              <motion.button
                 type="button"
                 onClick={() => handleScroll('left')}
-                className="absolute -left-3 sm:-left-4 top-1/2 -translate-y-1/2 z-20 w-8 h-8 rounded-full border border-stone-300 bg-white/95 text-stone-700 shadow-sm hover:bg-stone-50 flex items-center justify-center transition-all cursor-pointer"
+                whileHover={{ scale: 1.1 }}
+                whileTap={{ scale: 0.9 }}
+                className="absolute -left-3 sm:-left-4 top-1/2 -translate-y-1/2 z-20 w-8 h-8 rounded-full border border-stone-300 bg-white/95 text-stone-700 shadow-sm hover:bg-stone-50 flex items-center justify-center transition-colors cursor-pointer"
                 aria-label="Scroll left"
               >
                 <ChevronLeft className="h-4 w-4" />
-              </button>
+              </motion.button>
 
               {/* Scrollable Products List */}
               <div
@@ -79,24 +83,35 @@ export function NewArrivalsSection() {
                 {NEW_ARRIVALS.map((product) => {
                   const isFavorited = !!wishlist[product.id];
                   return (
-                    <div
+                    <motion.div
                       key={product.id}
-                      className="group flex-shrink-0 w-[160px] sm:w-[190px] flex flex-col bg-white border border-[#ece6dc] hover:border-[#b2834b]/40 transition-all shadow-2xs hover:shadow-sm snap-start"
+                      whileHover={{ y: -4 }}
+                      transition={{ duration: 0.3, ease: appleEase }}
+                      className="group flex-shrink-0 w-[160px] sm:w-[190px] flex flex-col bg-white border border-[#ece6dc] hover:border-[#b2834b]/40 transition-all shadow-2xs hover:shadow-md snap-start"
                     >
                       {/* Product Image */}
                       <div className="relative aspect-square w-full overflow-hidden bg-[#fbf9f5]">
-                        <Image
-                          src={product.image}
-                          alt={product.name}
-                          fill
-                          className="object-cover object-center transition-transform duration-500 group-hover:scale-105"
-                          sizes="200px"
-                        />
-                        {/* Wishlist Heart Icon */}
-                        <button
+                        <motion.div
+                          className="w-full h-full relative"
+                          whileHover={{ scale: 1.06 }}
+                          transition={{ duration: 0.5, ease: appleEase }}
+                        >
+                          <Image
+                            src={product.image}
+                            alt={product.name}
+                            fill
+                            className="object-cover object-center"
+                            sizes="200px"
+                          />
+                        </motion.div>
+
+                        {/* Wishlist Heart Icon with Spring Bounce */}
+                        <motion.button
                           type="button"
                           onClick={(e) => toggleWishlist(product.id, e)}
-                          className="absolute top-2 right-2 p-1.5 rounded-full bg-white/80 hover:bg-white text-stone-700 hover:text-red-500 backdrop-blur-xs transition-colors cursor-pointer"
+                          whileHover={{ scale: 1.15 }}
+                          whileTap={{ scale: 0.85 }}
+                          className="absolute top-2 right-2 p-1.5 rounded-full bg-white/85 hover:bg-white text-stone-700 hover:text-red-500 backdrop-blur-xs transition-colors cursor-pointer"
                           aria-label="Toggle wishlist"
                         >
                           <Heart
@@ -104,7 +119,7 @@ export function NewArrivalsSection() {
                               isFavorited ? 'fill-red-500 text-red-500' : 'text-stone-600'
                             }`}
                           />
-                        </button>
+                        </motion.button>
                       </div>
 
                       {/* Product Info */}
@@ -118,34 +133,42 @@ export function NewArrivalsSection() {
                           </p>
                         </div>
                       </div>
-                    </div>
+                    </motion.div>
                   );
                 })}
               </div>
 
-              {/* Next Button */}
-              <button
+              {/* Next Button with Spring Micro-motion */}
+              <motion.button
                 type="button"
                 onClick={() => handleScroll('right')}
-                className="absolute -right-3 sm:-right-4 top-1/2 -translate-y-1/2 z-20 w-8 h-8 rounded-full border border-stone-300 bg-white/95 text-stone-700 shadow-sm hover:bg-stone-50 flex items-center justify-center transition-all cursor-pointer"
+                whileHover={{ scale: 1.1 }}
+                whileTap={{ scale: 0.9 }}
+                className="absolute -right-3 sm:-right-4 top-1/2 -translate-y-1/2 z-20 w-8 h-8 rounded-full border border-stone-300 bg-white/95 text-stone-700 shadow-sm hover:bg-stone-50 flex items-center justify-center transition-colors cursor-pointer"
                 aria-label="Scroll right"
               >
                 <ChevronRight className="h-4 w-4" />
-              </button>
+              </motion.button>
             </div>
-          </div>
+          </FadeIn>
 
           {/* Right Column: "MORE THAN JEWELLERY" Manifesto Banner */}
-          <div className="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col bg-[#faf7f2] border border-[#ece6dc] overflow-hidden">
-            {/* Stacked Bangles Image */}
-            <div className="relative h-48 sm:h-auto sm:w-1/2 lg:w-full lg:h-52 overflow-hidden bg-stone-100">
-              <Image
-                src="https://images.unsplash.com/photo-1611591475870-ff6ff514ffc1?auto=format&fit=crop&w=800&q=80"
-                alt="Stacked gold bangles on stone"
-                fill
-                className="object-cover object-center"
-                sizes="(max-width: 1024px) 50vw, 33vw"
-              />
+          <FadeIn direction="right" distance={20} className="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col bg-[#faf7f2] border border-[#ece6dc] overflow-hidden">
+            {/* Stacked Bangles Image with subtle hover zoom */}
+            <div className="relative h-48 sm:h-auto sm:w-1/2 lg:w-full lg:h-52 overflow-hidden bg-stone-100 group">
+              <motion.div
+                className="w-full h-full relative"
+                whileHover={{ scale: 1.05 }}
+                transition={{ duration: 0.7, ease: appleEase }}
+              >
+                <Image
+                  src="https://images.unsplash.com/photo-1611591475870-ff6ff514ffc1?auto=format&fit=crop&w=800&q=80"
+                  alt="Stacked gold bangles on stone"
+                  fill
+                  className="object-cover object-center"
+                  sizes="(max-width: 1024px) 50vw, 33vw"
+                />
+              </motion.div>
             </div>
 
             {/* Manifesto Copy */}
@@ -160,16 +183,18 @@ export function NewArrivalsSection() {
                 TATVAE is a celebration of every you — crafted for every moment, and every chapter.
               </p>
               <div>
-                <Link
-                  href="#about"
-                  className="inline-flex items-center gap-2 border border-stone-900 px-4 py-2 text-xs font-semibold tracking-widest text-stone-900 uppercase hover:bg-stone-900 hover:text-white transition-all group"
-                >
-                  <span>Our Story</span>
-                  <ArrowRight className="h-3 w-3 transition-transform duration-200 group-hover:translate-x-1" />
-                </Link>
+                <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }} className="inline-block">
+                  <Link
+                    href="#about"
+                    className="inline-flex items-center gap-2 border border-stone-900 px-4 py-2 text-xs font-semibold tracking-widest text-stone-900 uppercase hover:bg-stone-900 hover:text-white transition-colors group"
+                  >
+                    <span>Our Story</span>
+                    <ArrowRight className="h-3 w-3 transition-transform duration-200 group-hover:translate-x-1" />
+                  </Link>
+                </motion.div>
               </div>
             </div>
-          </div>
+          </FadeIn>
 
         </div>
 
