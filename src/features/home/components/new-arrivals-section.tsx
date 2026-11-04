@@ -48,7 +48,7 @@ export function NewArrivalsSection() {
           </div>
 
           <Link
-            href="#new-arrivals"
+            href="/shop?filter=new"
             className="group inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-stone-900 hover:text-[#b2834b] tracking-wider uppercase transition-colors"
           >
             <span>View All</span>
@@ -89,7 +89,7 @@ export function NewArrivalsSection() {
                       transition={{ duration: 0.3, ease: appleEase }}
                       className="group flex-shrink-0 w-[160px] sm:w-[190px] flex flex-col bg-white border border-[#ece6dc] hover:border-[#b2834b]/40 transition-all shadow-2xs hover:shadow-md snap-start"
                     >
-                      {/* Product Image */}
+                    <Link href={`/products/${product.id}`} className="block">
                       <div className="relative aspect-square w-full overflow-hidden bg-[#fbf9f5]">
                         <motion.div
                           className="w-full h-full relative"
@@ -111,7 +111,7 @@ export function NewArrivalsSection() {
                           onClick={(e) => toggleWishlist(product.id, e)}
                           whileHover={{ scale: 1.15 }}
                           whileTap={{ scale: 0.85 }}
-                          className="absolute top-2 right-2 p-1.5 rounded-full bg-white/85 hover:bg-white text-stone-700 hover:text-red-500 backdrop-blur-xs transition-colors cursor-pointer"
+                          className="absolute top-2 right-2 p-1.5 rounded-full bg-white/85 hover:bg-white text-stone-700 hover:text-red-500 backdrop-blur-xs transition-colors cursor-pointer z-10"
                           aria-label="Toggle wishlist"
                         >
                           <Heart
@@ -133,6 +133,7 @@ export function NewArrivalsSection() {
                           </p>
                         </div>
                       </div>
+                    </Link>
                     </motion.div>
                   );
                 })}

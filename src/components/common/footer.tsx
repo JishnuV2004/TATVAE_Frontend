@@ -113,17 +113,17 @@ export function Footer() {
             </h5>
             <ul className="space-y-2 text-xs text-stone-600 font-light">
               <li>
-                <Link href="#collections" className="hover:text-[#b2834b] transition-colors">
+                <Link href="/shop" className="hover:text-[#b2834b] transition-colors">
                   All Jewellery
                 </Link>
               </li>
               <li>
-                <Link href="#new-arrivals" className="hover:text-[#b2834b] transition-colors">
+                <Link href="/shop?filter=new" className="hover:text-[#b2834b] transition-colors">
                   New Arrivals
                 </Link>
               </li>
               <li>
-                <Link href="#collections" className="hover:text-[#b2834b] transition-colors">
+                <Link href="/collections" className="hover:text-[#b2834b] transition-colors">
                   Collections
                 </Link>
               </li>
@@ -136,22 +136,22 @@ export function Footer() {
               Collections
             </h5>
             <div className="grid grid-cols-2 gap-x-2 gap-y-2 text-xs text-stone-600 font-light">
-              <Link href="#collections" className="hover:text-[#b2834b] transition-colors">
+              <Link href="/collections/saara" className="hover:text-[#b2834b] transition-colors">
                 SAARA
               </Link>
-              <Link href="#collections" className="hover:text-[#b2834b] transition-colors">
+              <Link href="/collections/vyakthi" className="hover:text-[#b2834b] transition-colors">
                 VYAKTHI
               </Link>
-              <Link href="#collections" className="hover:text-[#b2834b] transition-colors">
+              <Link href="/collections/sthira" className="hover:text-[#b2834b] transition-colors">
                 STHIRA
               </Link>
-              <Link href="#collections" className="hover:text-[#b2834b] transition-colors">
+              <Link href="/collections/rupa" className="hover:text-[#b2834b] transition-colors">
                 RŪPA
               </Link>
-              <Link href="#collections" className="hover:text-[#b2834b] transition-colors">
+              <Link href="/collections/kala" className="hover:text-[#b2834b] transition-colors">
                 KALĀ
               </Link>
-              <Link href="#collections" className="hover:text-[#b2834b] transition-colors">
+              <Link href="/collections/utsava" className="hover:text-[#b2834b] transition-colors">
                 UTSAVA
               </Link>
             </div>
@@ -164,22 +164,22 @@ export function Footer() {
             </h5>
             <ul className="space-y-2 text-xs text-stone-600 font-light">
               <li>
-                <Link href="#about" className="hover:text-[#b2834b] transition-colors">
+                <Link href="/collections" className="hover:text-[#b2834b] transition-colors">
                   Our Essence
                 </Link>
               </li>
               <li>
-                <Link href="#about" className="hover:text-[#b2834b] transition-colors">
+                <Link href="/help" className="hover:text-[#b2834b] transition-colors">
                   Our Story
                 </Link>
               </li>
               <li>
-                <Link href="#about" className="hover:text-[#b2834b] transition-colors">
+                <Link href="/help" className="hover:text-[#b2834b] transition-colors">
                   Materials & Care
                 </Link>
               </li>
               <li>
-                <Link href="#about" className="hover:text-[#b2834b] transition-colors">
+                <Link href="/help" className="hover:text-[#b2834b] transition-colors">
                   Contact Us
                 </Link>
               </li>
@@ -193,22 +193,22 @@ export function Footer() {
             </h5>
             <ul className="space-y-2 text-xs text-stone-600 font-light">
               <li>
-                <Link href="#" className="hover:text-[#b2834b] transition-colors">
+                <Link href="/track-order" className="hover:text-[#b2834b] transition-colors">
                   Track Order
                 </Link>
               </li>
               <li>
-                <Link href="#" className="hover:text-[#b2834b] transition-colors">
+                <Link href="/help" className="hover:text-[#b2834b] transition-colors">
                   Shipping & Delivery
                 </Link>
               </li>
               <li>
-                <Link href="#" className="hover:text-[#b2834b] transition-colors">
+                <Link href="/help" className="hover:text-[#b2834b] transition-colors">
                   Returns & Exchanges
                 </Link>
               </li>
               <li>
-                <Link href="#" className="hover:text-[#b2834b] transition-colors">
+                <Link href="/help" className="hover:text-[#b2834b] transition-colors">
                   FAQs
                 </Link>
               </li>
