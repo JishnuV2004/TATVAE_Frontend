@@ -78,3 +78,4 @@ export interface Order {
   shippingAddress: Address;
   paymentMethod: string;
 }
+

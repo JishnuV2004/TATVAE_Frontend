@@ -437,3 +437,4 @@ export const INITIAL_ORDERS: Order[] = [
     paymentMethod: 'UPI / Credit Card',
   },
 ];
+
