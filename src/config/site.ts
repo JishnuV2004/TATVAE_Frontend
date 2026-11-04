@@ -1,8 +1,8 @@
 import { SiteConfig } from '@/types';
 
 export const siteConfig: SiteConfig = {
-  name: 'Tatvae App',
-  description: 'Production-ready Next.js application with Clean Architecture and Tailwind CSS.',
+  name: 'TATVAE',
+  description: 'The Essence, For You. Thoughtfully designed jewellery for women, men and kids — for everyday moments and life’s special celebrations.',
   url: process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000',
   ogImage: '/og-image.png',
   links: {
@@ -10,18 +10,24 @@ export const siteConfig: SiteConfig = {
   },
   mainNav: [
     {
-      title: 'Home',
-      href: '/',
+      title: 'Shop',
+      href: '#collections',
     },
     {
-      title: 'Architecture',
-      href: '#architecture',
+      title: 'Collections',
+      href: '#collections',
     },
     {
-      title: 'Health',
-      href: '/api/health',
-      external: true,
+      title: 'New Arrivals',
+      href: '#new-arrivals',
+    },
+    {
+      title: 'Essence',
+      href: '#brand-story',
+    },
+    {
+      title: 'About',
+      href: '#about',
     },
   ],
 };
-
